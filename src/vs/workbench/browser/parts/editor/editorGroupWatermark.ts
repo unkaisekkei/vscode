@@ -15,6 +15,7 @@ import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '../../
 import { IKeybindingService } from '../../../../platform/keybinding/common/keybinding.js';
 import { IStorageService, StorageScope, StorageTarget, WillSaveStateReason } from '../../../../platform/storage/common/storage.js';
 import { defaultKeybindingLabelStyles } from '../../../../platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '../../../../platform/theme/common/themeService.js';
 import { IWorkspaceContextService, WorkbenchState } from '../../../../platform/workspace/common/workspace.js';
 
 interface WatermarkEntry {
@@ -80,13 +81,16 @@ export class EditorGroupWatermark extends Disposable {
 	private enabled = false;
 	private workbenchState: WorkbenchState;
 
+	private readonly letterpressElement: HTMLElement;
+
 	constructor(
 		container: HTMLElement,
 		@IKeybindingService private readonly keybindingService: IKeybindingService,
 		@IWorkspaceContextService private readonly contextService: IWorkspaceContextService,
 		@IContextKeyService private readonly contextKeyService: IContextKeyService,
 		@IConfigurationService private readonly configurationService: IConfigurationService,
-		@IStorageService private readonly storageService: IStorageService
+		@IStorageService private readonly storageService: IStorageService,
+		@IThemeService private readonly themeService: IThemeService
 	) {
 		super();
 
@@ -95,20 +99,30 @@ export class EditorGroupWatermark extends Disposable {
 
 		const elements = h('.editor-group-watermark', [
 			h('.watermark-container', [
-				h('.letterpress'),
+				h('.letterpress@letterpress'),
 				h('.shortcuts@shortcuts'),
 			])
 		]);
 
 		append(container, elements.root);
 		this.shortcuts = elements.shortcuts;
+		this.letterpressElement = elements.letterpress;
+
+		this.updateLetterpressTheme();
 
 		this.registerListeners();
 
 		this.render();
 	}
 
+	private updateLetterpressTheme(): void {
+		const themeLabel = this.themeService.getColorTheme().label;
+		this.letterpressElement.classList.toggle('letterpress-ai-f', themeLabel === 'Ai-F Dark');
+	}
+
 	private registerListeners(): void {
+		this._register(this.themeService.onDidColorThemeChange(() => this.updateLetterpressTheme()));
+
 		this._register(this.configurationService.onDidChangeConfiguration(e => {
 			if (
 				e.affectsConfiguration(EditorGroupWatermark.SETTINGS_KEY) &&

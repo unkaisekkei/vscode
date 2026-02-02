@@ -1,0 +1,28 @@
+{
+	"name": "theme-ai-f",
+	"displayName": "Ai-F Dark Theme",
+	"description": "AI Integration Framework theme by Unkai Sekkei - inspired by the Ai-F gradient aesthetic",
+	"version": "1.0.0",
+	"publisher": "unkaisekkei",
+	"license": "MIT",
+	"engines": {
+		"vscode": "*"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"id": "Ai-F Dark",
+				"label": "Ai-F Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/ai-f-dark.json"
+			}
+		]
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/microsoft/vscode.git"
+	}
+}

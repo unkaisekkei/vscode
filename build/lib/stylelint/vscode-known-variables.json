@@ -902,6 +902,9 @@
 		"--vscode-window-inactiveBorder"
 	],
 	"others": [
+		"--aif-glow-opacity",
+		"--aif-gradient-horizontal",
+		"--aif-gradient-vertical",
 		"--editor-font-size",
 		"--background-dark",
 		"--background-light",

@@ -320,3 +320,95 @@ body {
 	outline: 1px dashed var(--vscode-toolbar-hoverOutline);
 	outline-offset: -1px;
 }
+
+/* ============================================================
+ * Ai-F Theme - Gradient Border Overrides
+ * When the Ai-F Dark theme is active, the `ai-f-theme` class
+ * is toggled on the workbench container, enabling glowing
+ * gradient borders across all major UI sections.
+ * ============================================================ */
+
+/* --- Gradient CSS variables --- */
+.monaco-workbench.ai-f-theme {
+	--aif-gradient-horizontal: linear-gradient(90deg, #4C8BF5, #00BCD4, #9C5CF0, #CE6FF0, #FF6080, #FF8A50);
+	--aif-gradient-vertical: linear-gradient(180deg, #4C8BF5, #00BCD4, #9C5CF0, #CE6FF0, #FF6080, #FF8A50);
+	--aif-glow-opacity: 0.7;
+}
+
+/* --- Title bar bottom border --- */
+.monaco-workbench.ai-f-theme .part.titlebar {
+	border-bottom: 1px solid transparent;
+	border-image: var(--aif-gradient-horizontal) 1;
+}
+
+/* --- Activity bar border (pseudo-element based) --- */
+.monaco-workbench.ai-f-theme .activitybar.left.bordered::before {
+	border-right-style: solid;
+	border-right-width: 1px;
+	border-image: var(--aif-gradient-vertical) 1;
+}
+
+.monaco-workbench.ai-f-theme .activitybar.right.bordered::before {
+	border-left-style: solid;
+	border-left-width: 1px;
+	border-image: var(--aif-gradient-vertical) 1;
+}
+
+/* --- Sidebar border --- */
+.monaco-workbench.ai-f-theme .part.sidebar {
+	border-right: 1px solid transparent;
+	border-image: var(--aif-gradient-vertical) 1;
+}
+
+.monaco-workbench.ai-f-theme .part.auxiliarybar {
+	border-left: 1px solid transparent;
+	border-image: var(--aif-gradient-vertical) 1;
+}
+
+/* --- Panel borders (top/bottom/left/right depending on position) --- */
+.monaco-workbench.ai-f-theme .part.panel.bottom .composite.title {
+	border-top-color: transparent;
+	border-image: var(--aif-gradient-horizontal) 1;
+}
+
+.monaco-workbench.ai-f-theme .part.panel.top {
+	border-bottom-color: transparent;
+	border-image: var(--aif-gradient-horizontal) 1;
+}
+
+.monaco-workbench.ai-f-theme .part.panel.right {
+	border-left-color: transparent;
+	border-image: var(--aif-gradient-vertical) 1;
+}
+
+.monaco-workbench.ai-f-theme .part.panel.left {
+	border-right-color: transparent;
+	border-image: var(--aif-gradient-vertical) 1;
+}
+
+/* --- Status bar top border (pseudo-element with background) --- */
+.monaco-workbench.ai-f-theme .part.statusbar:not(:focus).status-border-top::after {
+	background: var(--aif-gradient-horizontal);
+	opacity: var(--aif-glow-opacity);
+}
+
+/* --- Editor group title bottom border (pseudo-element) --- */
+.monaco-workbench.ai-f-theme .part.editor > .content .editor-group-container > .title.title-border-bottom::after {
+	background: var(--aif-gradient-horizontal);
+	opacity: var(--aif-glow-opacity);
+}
+
+/* --- Editor group split borders --- */
+.monaco-workbench.ai-f-theme .part.editor > .content .grid-view-container > .monaco-grid-view > .monaco-grid-branch-node > .monaco-split-view2 > .monaco-scrollable-element > .split-view-container > .split-view-view:not(:first-child)::before {
+	background: var(--aif-gradient-vertical);
+	opacity: var(--aif-glow-opacity);
+}
+
+/* --- Glow effect on borders --- */
+.monaco-workbench.ai-f-theme .part.titlebar {
+	box-shadow: 0 1px 4px rgba(76, 139, 245, 0.15), 0 1px 2px rgba(206, 111, 240, 0.1);
+}
+
+.monaco-workbench.ai-f-theme .part.statusbar {
+	box-shadow: 0 -1px 4px rgba(255, 96, 128, 0.15), 0 -1px 2px rgba(255, 138, 80, 0.1);
+}

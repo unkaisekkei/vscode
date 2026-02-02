@@ -73,6 +73,12 @@
 	background-image: url('./letterpress-dark.svg');
 }
 
+.monaco-workbench.vs-dark .part.editor > .content .editor-group-container .editor-group-watermark .letterpress.letterpress-ai-f {
+	background-image: url('./letterpress-ai-f.png');
+	max-width: 400px;
+	opacity: 0.85;
+}
+
 .monaco-workbench.hc-light .part.editor > .content .editor-group-container .editor-group-watermark .letterpress {
 	background-image: url('./letterpress-hcLight.svg');
 }
